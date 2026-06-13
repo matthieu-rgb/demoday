@@ -49,15 +49,42 @@ non privilégié `appuser` (au lieu de root).
 
 ## Déploiement
 
+Prérequis fournis hors dépôt (non versionnés) :
+
+- `terraform.tfvars` (valeurs du projet ; ne contient pas le mot de passe).
+- Le mot de passe RDS, passé en variable d'environnement (jamais commité).
+- Des credentials AWS valides sur le compte cible.
+
 ```bash
-export TF_VAR_db_password="<mot_de_passe_fort>"   # jamais commité
+export TF_VAR_db_password="<mot_de_passe_RDS_fort>"
 
 terraform init
 terraform apply
-
-# Publier le code applicatif sur S3 (récupéré par les EC2 au démarrage)
-aws s3 cp app.zip s3://<bucket>/app/app.zip --region eu-west-3
 ```
+
+`app.zip` et les images produits sont publiés sur S3 **automatiquement** par
+Terraform (`modules/s3`, ressources `aws_s3_object`), puis récupérés par les EC2
+au démarrage. Aucun upload manuel n'est nécessaire.
+
+### Backend Terraform (état distant)
+
+`main.tf` utilise un backend S3 partagé par l'équipe :
+
+```hcl
+backend "s3" {
+  bucket         = "projet-02-terraform-state"
+  dynamodb_table = "projet-02-terraform-locks"
+  region         = "eu-west-3"
+}
+```
+
+- **Compte AWS de l'équipe** : le bucket et la table existent déjà, rien à faire.
+- **Déploiement sur un autre compte AWS** : ce bucket/table n'existe pas. Avant
+  `terraform init`, deux options :
+  1. créer un bucket S3 + une table DynamoDB (clé primaire `LockID`) dans le
+     compte cible, puis adapter les noms dans le bloc `backend "s3"` ;
+  2. ou commenter le bloc `backend "s3"` pour utiliser un **état local**
+     (`terraform.tfstate` sur le disque — suffisant pour un déploiement isolé).
 
 ## Développement local
 

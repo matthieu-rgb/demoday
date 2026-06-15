@@ -149,7 +149,6 @@ module "ec2_asg" {
   env                   = var.env
   owner                 = var.owner
   public_subnet_ids     = module.subnets.public_subnet_ids
-  private_subnet_ids    = module.subnets.private_subnet_ids
   sg_ec2_id             = module.security_groups.sg_ec2_id
   target_group_arn      = module.alb.target_group_arn
   db_host               = module.rds.db_host

@@ -9,8 +9,7 @@ resource "aws_launch_template" "main" {
   }
 
   network_interfaces {
-    # EC2 en subnets prives : pas d'IP publique (sortie via NAT). 3-tiers.
-    associate_public_ip_address = false
+    associate_public_ip_address = true
     security_groups             = [var.sg_ec2_id]
   }
 
@@ -86,7 +85,7 @@ EOF
 # Auto Scaling Group
 resource "aws_autoscaling_group" "main" {
   name                = "${var.project_name}-asg"
-  vpc_zone_identifier = var.private_subnet_ids
+  vpc_zone_identifier = var.public_subnet_ids
   target_group_arns   = [var.target_group_arn]
   health_check_type   = "ELB"
 

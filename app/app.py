@@ -54,7 +54,9 @@ app.permanent_session_lifetime = timedelta(days=7)
 # Derrière Cloudflare (TLS) + ALB : on reconstruit le schéma https et l'IP
 # cliente réelle à partir des en-têtes X-Forwarded-*. Indispensable pour que
 # le cookie Secure et l'en-tête HSTS soient cohérents.
-app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+# Deux proxies de confiance en amont (Cloudflare puis ALB) -> x_for=2, sinon
+# Flask prendrait l'IP de Cloudflare pour celle du client (logs/rate-limit faussés).
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=2, x_proto=2, x_host=1)
 
 # Durcissement des cookies de session (F4)
 app.config.update(

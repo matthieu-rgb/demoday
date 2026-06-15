@@ -14,7 +14,12 @@ variable "owner" {
 }
 
 variable "public_subnet_ids" {
-  description = "IDs des subnets publics pour les EC2"
+  description = "IDs des subnets publics (conservé pour compatibilité)"
+  type        = list(string)
+}
+
+variable "private_subnet_ids" {
+  description = "IDs des subnets privés où placer les EC2 (3-tiers, sortie via NAT)"
   type        = list(string)
 }
 

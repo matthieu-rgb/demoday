@@ -6,6 +6,8 @@
 # Dossier Terraform
 .terraform/
 .terraform.lock.hcl
+tfplan
+*.tfplan
 
 # Variables sensibles
 terraform.tfvars
@@ -24,6 +26,12 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Scripts / config de déploiement perso (compte free tier, hors équipe)
+deploy.sh
+destroy.sh
+secret.auto.tfvars
+.claude/
 
 # OS
 .DS_Store

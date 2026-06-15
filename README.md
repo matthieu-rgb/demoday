@@ -52,10 +52,13 @@ non privilégié `appuser` (au lieu de root).
 Prérequis fournis hors dépôt (non versionnés) :
 
 - `terraform.tfvars` (valeurs du projet ; ne contient pas le mot de passe).
+  Un modèle est fourni : copier `terraform.tfvars.example` en `terraform.tfvars`
+  et l'adapter.
 - Le mot de passe RDS, passé en variable d'environnement (jamais commité).
 - Des credentials AWS valides sur le compte cible.
 
 ```bash
+cp terraform.tfvars.example terraform.tfvars   # puis adapter (alarm_email, etc.)
 export TF_VAR_db_password="<mot_de_passe_RDS_fort>"
 
 terraform init

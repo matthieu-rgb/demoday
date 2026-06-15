@@ -1,4 +1,4 @@
-// Sélecteur d'option (stockage) — externalisé pour respecter une CSP stricte
+// Sélecteur d'option (stockage) - externalisé pour respecter une CSP stricte
 // (script-src 'self', sans 'unsafe-inline').
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".option-pill").forEach(function (pill) {

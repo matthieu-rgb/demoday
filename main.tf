@@ -118,15 +118,17 @@ module "iam" {
 
 # Module RDS
 module "rds" {
-  source             = "./modules/rds"
-  project_name       = var.project_name
-  env                = var.env
-  owner              = var.owner
-  private_subnet_ids = module.subnets.private_subnet_ids
-  sg_rds_id          = module.security_groups.sg_rds_id
-  db_username        = module.secrets_manager.db_username
-  db_password        = var.db_password
-  db_name            = module.secrets_manager.db_name
+  source                  = "./modules/rds"
+  project_name            = var.project_name
+  env                     = var.env
+  owner                   = var.owner
+  private_subnet_ids      = module.subnets.private_subnet_ids
+  sg_rds_id               = module.security_groups.sg_rds_id
+  db_username             = module.secrets_manager.db_username
+  db_password             = var.db_password
+  db_name                 = module.secrets_manager.db_name
+  multi_az                = var.multi_az
+  backup_retention_period = var.backup_retention_period
 }
 
 # Module ALB

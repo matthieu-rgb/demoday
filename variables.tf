@@ -82,6 +82,18 @@ variable "db_instance_class" {
   default     = "db.t3.micro"
 }
 
+variable "multi_az" {
+  description = "Activer le Multi-AZ RDS"
+  type        = bool
+  default     = true
+}
+
+variable "backup_retention_period" {
+  description = "Rétention des sauvegardes RDS en jours (>0 active PITR / binlogs ~15 min)"
+  type        = number
+  default     = 7
+}
+
 variable "alarm_email" {
   description = "Adresse email pour recevoir les alertes CloudWatch"
   type        = string

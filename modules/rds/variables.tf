@@ -56,3 +56,9 @@ variable "multi_az" {
   type        = bool
   default     = true
 }
+
+variable "backup_retention_period" {
+  description = "Rétention des sauvegardes automatiques RDS en jours (>0 active le PITR / binlogs)"
+  type        = number
+  default     = 7
+}

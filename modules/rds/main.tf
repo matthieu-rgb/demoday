@@ -26,13 +26,17 @@ resource "aws_db_instance" "main" {
 
   db_subnet_group_name   = aws_db_subnet_group.main.name
   vpc_security_group_ids = [var.sg_rds_id]
+  parameter_group_name   = aws_db_parameter_group.main.name
 
   multi_az            = var.multi_az
   publicly_accessible = false
   skip_final_snapshot = true
   deletion_protection = false
 
-  backup_retention_period = 7
+  # Sauvegardes : journaux de transactions / binlogs sauvegardés en continu
+  # (PITR ~15 min) tant que la rétention est > 0 ; snapshot complet planifié
+  # toutes les 12 h via AWS Backup (voir backup.tf). RPO ~15 min.
+  backup_retention_period = var.backup_retention_period
   backup_window           = "03:00-04:00"
   maintenance_window      = "mon:04:00-mon:05:00"
 

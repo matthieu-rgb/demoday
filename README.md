@@ -1,4 +1,4 @@
-# PixelStore — E-commerce sécurisé sur AWS
+# PixelStore - E-commerce sécurisé sur AWS
 
 Application e-commerce (Flask) déployée sur AWS via Terraform, durcie à la suite
 d'un test d'intrusion (rapport PixelStore, 8 juin 2026) et placée derrière
@@ -7,7 +7,7 @@ d'un test d'intrusion (rapport PixelStore, 8 juin 2026) et placée derrière
 ## Architecture
 
 ```
-Client ──HTTPS──> Cloudflare (TLS) ──HTTP(80)──> ALB ──HTTP(5000)──> EC2 (Gunicorn) ──> RDS MySQL
+Client -HTTPS──> Cloudflare (TLS) -HTTP(80)──> ALB -HTTP(5000)──> EC2 (Gunicorn) ──> RDS MySQL
                        (WAF CF)                  (AWS WAF)          (ASG)             (Secrets Manager)
 ```
 

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
-    /* ── RESET & BASE ─────────────────────────────────────────── */
+    /* -- RESET & BASE ------------------------------------------- */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -51,13 +51,13 @@
     img { display: block; max-width: 100%; }
     button { cursor: pointer; font-family: inherit; }
 
-    /* ── SCROLLBAR ────────────────────────────────────────────── */
+    /* -- SCROLLBAR ---------------------------------------------- */
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: var(--black); }
     ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-    /* ── NAVBAR ───────────────────────────────────────────────── */
+    /* -- NAVBAR ------------------------------------------------- */
     .nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -198,13 +198,13 @@
     }
     .btn-logout:hover { color: #e05c5c; border-color: #e05c5c44; }
 
-    /* ── MAIN ─────────────────────────────────────────────────── */
+    /* -- MAIN --------------------------------------------------- */
     main {
       flex: 1;
       padding-top: var(--nav-h);
     }
 
-    /* ── FOOTER ───────────────────────────────────────────────── */
+    /* -- FOOTER ------------------------------------------------- */
     .footer {
       background: var(--surface);
       border-top: 0.5px solid var(--border);
@@ -282,14 +282,14 @@
       font-style: italic;
     }
 
-    /* ── GOLD LINE ACCENT ─────────────────────────────────────── */
+    /* -- GOLD LINE ACCENT --------------------------------------- */
     .gold-line {
       height: 0.5px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       margin: 0;
     }
 
-    /* ── FADE-IN ANIMATION ────────────────────────────────────── */
+    /* -- FADE-IN ANIMATION -------------------------------------- */
     .fade-in {
       opacity: 0;
       transform: translateY(20px);
@@ -299,7 +299,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ── FLASH MESSAGES ───────────────────────────────────────── */
+    /* -- FLASH MESSAGES ----------------------------------------- */
     .flash {
       padding: 12px 40px;
       font-size: 13px;
@@ -308,7 +308,7 @@
     .flash.error { background: #e05c5c18; color: #e05c5c; border-bottom: 0.5px solid #e05c5c33; }
     .flash.success { background: var(--gold-glow); color: var(--gold); border-bottom: 0.5px solid var(--gold); }
 
-    /* ── BUTTONS GLOBAL ───────────────────────────────────────── */
+    /* -- BUTTONS GLOBAL ----------------------------------------- */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -358,7 +358,7 @@
 </head>
 <body>
 
-  <!-- ── NAVBAR ── -->
+  <!-- -- NAVBAR -- -->
   <nav class="nav">
     <a href="{{ url_for('index') }}" class="nav-logo">PixelStore</a>
 
@@ -386,7 +386,7 @@
     </div>
   </nav>
 
-  <!-- ── FLASH MESSAGES ── -->
+  <!-- -- FLASH MESSAGES -- -->
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
       {% for category, message in messages %}
@@ -395,12 +395,12 @@
     {% endif %}
   {% endwith %}
 
-  <!-- ── MAIN CONTENT ── -->
+  <!-- -- MAIN CONTENT -- -->
   <main>
     {% block content %}{% endblock %}
   </main>
 
-  <!-- ── FOOTER ── -->
+  <!-- -- FOOTER -- -->
   <div class="gold-line"></div>
   <footer class="footer">
     <div class="footer-grid">
@@ -435,7 +435,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-copy">© 2026 PixelStore — Paris, France</span>
+      <span class="footer-copy">© 2026 PixelStore - Paris, France</span>
       <span class="footer-tagline">L'excellence technologique, livrée.</span>
     </div>
   </footer>

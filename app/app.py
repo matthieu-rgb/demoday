@@ -14,7 +14,7 @@ import pymysql
 load_dotenv()
 
 # ---------------------------------------------------------------------------
-# SECRETS — récupérés depuis AWS Secrets Manager (jamais en dur dans le code)
+# SECRETS - récupérés depuis AWS Secrets Manager (jamais en dur dans le code)
 # ---------------------------------------------------------------------------
 
 @lru_cache(maxsize=1)
@@ -88,7 +88,7 @@ def set_security_headers(response):
     return response
 
 # ---------------------------------------------------------------------------
-# POLITIQUE DE MOT DE PASSE (F7) — inspirée NIST SP 800-63B
+# POLITIQUE DE MOT DE PASSE (F7) - inspirée NIST SP 800-63B
 # ---------------------------------------------------------------------------
 
 # Petite liste de mots de passe triviaux refusés d'office.
@@ -168,7 +168,7 @@ def get_db():
     )
 
 # ---------------------------------------------------------------------------
-# INIT DB — tables + données produits
+# INIT DB - tables + données produits
 # ---------------------------------------------------------------------------
 
 PRODUCTS_DATA = [

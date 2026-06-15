@@ -40,7 +40,7 @@ resource "aws_s3_bucket_public_access_block" "media" {
 }
 
 # ---------------------------------------------------------------------------
-# Upload app.zip — le code Flask complet
+# Upload app.zip - le code Flask complet
 # ---------------------------------------------------------------------------
 resource "aws_s3_object" "app_zip" {
   bucket = aws_s3_bucket.media.id

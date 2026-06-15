@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}PixelStore — {{ product.name }}{% endblock %}
+{% block title %}PixelStore - {{ product.name }}{% endblock %}
 
 {% block extra_styles %}
 
@@ -215,14 +215,14 @@
           <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           {% endfor %}
         </div>
-        <span class="rating-count">4,8 / 5 — 124 avis</span>
+        <span class="rating-count">4,8 / 5 - 124 avis</span>
       </div>
 
       <div class="product-price-block">
         <span class="product-price">{{ product.price }} €</span>
         <span class="product-price-suffix">TTC</span>
       </div>
-      <p class="product-price-note">ou 4 × {{ "%.2f"|format(product.price / 4) }} € sans frais</p>
+      <p class="product-price-note">ou 4 x {{ "%.2f"|format(product.price / 4) }} € sans frais</p>
 
       <div class="info-divider"></div>
 
